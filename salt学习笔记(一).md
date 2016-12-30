@@ -9,7 +9,7 @@ master和minion均安装salt并在后台运行. master发出命令到ZeroMQ bus�
 
 ![master-minion通信](attachment/img/1/comm-between-master-and-minion.png)
 
-则两个port分别称之为publish-port(默认为4505)和return-port(4506)
+这两个port分别称之为publish-port(默认为4505)和return-port(4506)
 
 master和minion之间的通信信道是AES加密安全的. 
 
@@ -61,37 +61,41 @@ salt安装分为salt-master和salt-minion. 下面分别说明
 	```
 
 #### salt-minion
-7. 	在两台机器上安装salt-minion
+1. 	在两台机器上安装salt-minion
 	```shell
 	yum install epel-release -y
 	yum install salt-minion -y
 	```
 
-8. 	修改/etc/salt/minion配置文件, 修改如下
+2. 	修改/etc/salt/minion配置文件, 修改如下
 	```
 	master: 192.168.56.101	#配置master的地址
 	```
 
-9. 	启动minion
+3. 	启动minion
 	```shell
 	systemctl enable salt-minion.service
 	systemctl start salt-minion.service
 	systemctl status salt-minion.service
 	```
 
-10. minion启动后, 在/etc/salt/目录下会生成minion_id文件, 此文件的生成规则为:
+4. minion启动后, 在/etc/salt/目录下会生成minion_id文件, 此文件的生成规则为:
 	1. 	调用python函数socket.getfqdn()
 	2. 	查看/etc/hostname
 	3. 	查看/etc/hosts
 	4. 	如果以上的返回结果没有localhost, 则依顺序使用. 否则使用ip地址作为minion_id, minion_id要求唯一
 
 	注意, 如果要修改minon_id,步骤如下:
+
 	1. 停止minion
+
 	2. 删除 /etc/salt/minion_id文件
+
 	3. 启动minion
+
 	4. 在master上通过salt-key删除原先的minion_id,和添加新的minion_id
 	
-11. 在master上运行
+5. 在master上运行
 	```shell
 	salt-key -L
 
