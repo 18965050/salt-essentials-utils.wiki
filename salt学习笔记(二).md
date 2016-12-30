@@ -72,6 +72,7 @@ sys.list_state_functions	#列表某个state模块的方法
 ```
 
 那么, state文件如何被找到并执行呢. 步骤如下:
+
 1. 在master配置文件(/etc/salt/master)中, 默认有如下配置:
 	```
 	default_include: master.d/*.conf
@@ -165,21 +166,6 @@ salt minion2.example state.low '{state: user, fun: present, name: wilma}'
 ### Top File和Highstate
 Top File是在sls基本目录中的一个文件, 文件名为top.sls. 其可用于组合多个sls文件一块执行(类似于docker中的docker-compose). 一个top.sls例子如下:
 ```yaml
-  'os:CentOS':
-    - match: grain
-    - default.vim-enhanced
-
-  'os:Ubuntu':
-    - match: grain
-    - default.vim
-
-  'lvchenggang01.focuschina.com':
-    - users.dba
-
-  'salt.slave.com':
-    - user-wilma
-    - users.qa
-[root@lvchenggang01 base]# cat top.sls
 base:
   'os:CentOS':		# grain匹配
     - match: grain
@@ -294,6 +280,7 @@ salt 'master' pillar.items
 来查看某个minion上的pillar值. (如果配置文件中`pillar_opts`设置为False,且没有配置pillar, 则结果显示没有值)
 
 配置pillar步骤如下:
+
 1. /etc/salt/master.d/目录下创建文件pillar.conf(依据/etc/salt/master配置文件中的`default_include`配置)
 	```yaml
 	pillar_roots:		#注意: 一定是pillar_root
@@ -317,6 +304,7 @@ salt 'master' pillar.items
 	```
 
 	其他关于用户的配置省略了
+
 3. 通过如下命令查看
 	```shell
 	salt '*' pillar.item users --out=txt
