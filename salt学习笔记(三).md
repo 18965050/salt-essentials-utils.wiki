@@ -114,6 +114,7 @@ show_users:
 
 ### 自定义执行模块(module)
 步骤如下:
+
 1. 在 salt 的file base目录下创建`_modules`目录
 
 2. 编写python脚本
@@ -144,6 +145,7 @@ show_users:
 
 ### 自定义state
 步骤如下:
+
 1. 在 salt 的file base目录下创建`_states`目录
 
 2. 编写python脚本
@@ -210,6 +212,7 @@ show_users:
 
 ### 自定义grain
 步骤如下:
+
 1. 在 salt 的file base目录下创建`_grains`目录
 
 2. 编写python脚本
@@ -288,6 +291,7 @@ grain的执行顺序为:
 
 ### 外部pillar
 使用步骤如下:
+
 1. 在`/etc/salt/master.d/`目录下创建一个外部模块配置文件ext-modules.conf
 	```
 	extension_modules: /srv/salt/modules
