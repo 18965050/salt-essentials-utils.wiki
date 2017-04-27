@@ -175,7 +175,7 @@ base:
     - match: grain
     - default.vim
 
-  'lvchenggang01.focuschina.com':
+  'salt.master.com':
     - users.dba
 
   'salt.slave.com':
@@ -310,7 +310,7 @@ salt 'master' pillar.items
 	salt '*' pillar.item users --out=txt
 
 	#输出
-	lvchenggang01.focuschina.com: {'users': {'wilma': 2001}}
+	salt.master.com: {'users': {'wilma': 2001}}
 	salt.slave.com: {'users': {'wilma': 2001, 'barney': 2003, 'betty': 2004}}	
 	```
 

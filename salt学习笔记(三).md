@@ -102,7 +102,7 @@ jinja_cmd:
 以及使用grains.filter_by方法
 ```jinja
 {% set all_users = {
-    'lvchenggang01.focuschina.com': ['wilma'],
+    'salt.master.com': ['wilma'],
     'salt.slave.com': ['wilma', 'barney', 'betty'],
 } %}
 {% set cur_users = salt['grains.filter_by'](all_users, grain='id') %}
@@ -316,7 +316,7 @@ grain的执行顺序为:
 	    """
 	    users = {}
 	    users['app'] = __all_users['app']
-	    if minion_id == 'lvchenggang01.focuschina.com':
+	    if minion_id == 'salt.master.com':
 	        users['wilma'] = __all_users['wilma']
 	    elif minion_id == 'salt.slave.com':
 	        users['wilma'] = __all_users['wilma']

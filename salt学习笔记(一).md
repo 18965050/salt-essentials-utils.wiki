@@ -102,7 +102,7 @@ salt安装分为salt-master和salt-minion. 下面分别说明
 	#输出
 	Accepted Keys:
 	192.168.100.5
-	lvchenggang01.focuschina.com
+	centOS1
 	Denied Keys:
 	Unaccepted Keys:
 	Rejected Keys:	
