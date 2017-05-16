@@ -192,7 +192,7 @@ salt-call --log-level=warning state.highstate
 #### 对等系统
 peer指的是master运行一些minion通过master给所有的minion发送命令.举例说明下:
 
-1. /etc/salt/master.d/ 目录下天津peer.conf
+1. /etc/salt/master.d/ 目录下添加peer.conf
 	```yaml
 	peer:
 	  salt.slave.com:

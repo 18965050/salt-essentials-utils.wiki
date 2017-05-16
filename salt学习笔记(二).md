@@ -181,7 +181,7 @@ base:
   'salt.slave.com':
     - user-wilma
     - users.qa
-``
+```
 
 top.sls文件可通过state.highstate命令来执行
 ```shell
@@ -268,7 +268,7 @@ salt 'master' grains.setval roles '[webserver,appserver]'	#设置集合
 salt 'master' grains.item myenv	#查看
 ```
 
-自定义的grains以yaml的格式被保存在/etc/salt/grains文件中. 但不通过`grains.setval`命令, 而只对此文件做修改是不会生效的. 
+自定义的grains以yaml的格式被保存在/etc/salt/grains文件中. 但不通过`grains.setval`命令, 而只对此文件做修改,在不重启salt-minion情况下是不会生效的. 
 
 ### pillar
 pillar是存储在master上的数据, 其可以用来给master区分不同的minion. pillar和grains区别在于: grains相对静态, 而pillar是动态配置的, 不同minion上相同的pillar key对于的值可以不同. 
@@ -277,7 +277,7 @@ pillar是存储在master上的数据, 其可以用来给master区分不同的min
 ```shell
 salt 'master' pillar.items
 ```
-来查看某个minion上的pillar值. (如果配置文件中`pillar_opts`设置为False,且没有配置pillar, 则结果显示没有值)
+来查看某个minion上的pillar值. (如果master配置文件中`pillar_opts`设置为False,且没有配置pillar, 则结果显示没有值)
 
 配置pillar步骤如下:
 
