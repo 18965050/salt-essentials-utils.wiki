@@ -356,7 +356,7 @@ Mine配置目前支持两种方式，第一种是通过在Minion配置文件中�
 
 下面简单举个例子
 ```bash
- salt-call sys.list_functions mine	# 列出mine模块所有方法
+salt-call sys.list_functions mine	# 列出mine模块所有方法
 salt '*' mine.send network.ip_addrs	# 采集ip地址信息
 salt '*' mine.get '*' network.ip_addrs	# 查看minion的ip地址
 ```
