@@ -234,7 +234,7 @@ States是SaltStack中的配置语言，在日常进行配置管理时需要编�
 ```bash
 salt '*' sys.list_state_modules	#查看minion上所有的state模块
 salt '*' sys.list_state_functions acl	#查看acl state模块所有的函数
-salt '*' sys.list_state_doc file.managed	#查看file state模块managed函数的定义
+salt '*' sys.state_doc file.managed	#查看file state模块managed函数的定义
 ```
 
 state默认是用yaml语言定义的(当然, 也支持其他的渲染方式).编写state分为两个部分:
